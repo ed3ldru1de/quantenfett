@@ -7,6 +7,7 @@ on:
     - cron: "17 */6 * * *"   # alle 6 Stunden Kalender neu einlesen
   workflow_dispatch:
 permissions:
+  actions: write
   contents: read
   pages: write
   id-token: write
@@ -34,3 +35,9 @@ jobs:
           path: dist
       - id: deployment
         uses: actions/deploy-pages@v4
+      
+      - name: Workflow aktiv halten
+        continue-on-error: true
+        run: gh api -X PUT "repos/${{ github.repository }}/actions/workflows/pages.yml/enable"
+        env:
+          GH_TOKEN: ${{ github.token }}
