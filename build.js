@@ -110,7 +110,7 @@ function renderDownloads() {
   const files = [['Techrider.pdf', 'Techrider'], ['Stageplot.pdf', 'Stageplot'], ['schriftzug.svg', 'Logo']]
     .filter(([f]) => fs.existsSync(path.join(SRC, 'downloads', f)));
   if (!files.length) return '';
-  return `<ul class="links">${files.map(([f, l]) => `<li><a href="downloads/${f}">${l} (PDF)</a></li>`).join('')}</ul>`;
+  return `<ul class="links">${files.map(([f, l]) => `<li><a href="downloads/${f}">${l} (${path.extname(f).slice(1).toUpperCase()})</a></li>`).join('')}</ul>`;
 }
 
 async function loadICS() {
